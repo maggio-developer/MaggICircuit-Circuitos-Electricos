@@ -1,5 +1,7 @@
 # MaggICircuit V0.1
 
+El código y la creación de esta versión estaba totalmente libre de IA o vibecoding.
+
 ![MaggICircuit](imgs/interfaz.png)
 
 **MaggICircuit (MIC)** es un simulador de circuitos digitales (corriente eléctrica) desarrollado desde cero en **HTML, CSS y JavaScript** pensado para usarlo como aprendizaje de bajo nivel sin aplicaciones técnicas.
@@ -332,3 +334,27 @@ Interactive Visualization
 ```text
 MIT License
 ```
+
+
+
+# MaggICircuit V0.2
+
+Decidí agregar algunas cosas pero como no quería dedicarle mucho más tiempo al proyecto se lo derivé a la IA de Google Gemini. Le pedí que repare la propagación eléctrica y algún bug que encontrara. Que agregue una selección múltiple, copiar, eliminar muchos bloques, un mejor ícono de basura, un reloj y comentarios.
+Luego cambié los presets a usar el reloj y cree una nueva PC de 4 bits con las instrucciones bien sincronizadas y utiles.
+Estos fueron los cambios agregados:
+
+## Propagación y Lógica Secuencial
+- Se rehizo la inicialización en `FuncionUtilizable` (evaluación secuencial en lugar de lockstep) y se corrigió `ObjetoCorriente` para funciones anidadas y entradas múltiples.
+- Se agregó ruptura de simetría en `pasoSeñalElectrica` y `FuncionUtilizable` para evitar oscilaciones `(1,1)<->(0,0)` en **SR Latch**, **Flip-Flops**, **registros de 4 bits** y **PC**, manteniendo el funcionamiento de osciladores de reloj.
+- Se eliminó la recalibración lógica dentro de `dibujar()` para evitar cambios de estado fuera de ciclo.
+
+## Nuevas Herramientas y Componentes
+- **Nodo Clock (`#clock`)**: Agregado al menú *Fuentes*; permite pausar/reanudar con un clic, ajustar frecuencia en Hz (`0.05`–`50 Hz`) con doble clic o clic derecho, copiar/pegar y guardar/cargar en `.icircuit`.
+- **Comentarios**: Cuadros de texto con flecha móvil, redimensionado, edición con doble clic y sección binaria opcional compatible con archivos antiguos.
+- **Selección múltiple**: Selección con `Shift` + arrastre o clic, movimiento grupal manteniendo conexiones internas, `Ctrl+C` / `Ctrl+V` y borrado con `Delete` / `Backspace`.
+
+## Interfaz, Responsive y Carga
+- **UI**: Botón **Comentario** integrado en `.options-container` e ícono **Clock** integrado en `#menuObjetosFuentes`.
+- **Responsive y táctil**: Reglas CSS adaptativas en `index.html` para cabecera, menús y barra de funciones, más soporte básico táctil en el canvas.
+- **Ícono de basura**: Nuevo ícono vectorial redondeado en el canvas con resaltado al arrastrar elementos.
+- **Carga de presets**: Manejo de errores en `cargar_ruta` con aviso al abrir mediante `file://`.

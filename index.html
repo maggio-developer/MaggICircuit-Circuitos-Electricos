@@ -7,6 +7,125 @@
     <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="page.css">
     <link rel="stylesheet" href="blocks.css">
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+        canvas#canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            touch-action: none;
+        }
+        header {
+            flex-wrap: wrap;
+            gap: 8px;
+            max-width: 100vw;
+        }
+        .title-container {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .title-container h1 {
+            margin: 0;
+        }
+        #tiempoCargas {
+            min-width: 95px;
+            max-width: 150px;
+            padding: 4px 8px;
+            border-radius: 6px;
+            border: 1px solid rgba(0, 0, 0, 0.2);
+        }
+        .options-container {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            max-width: 100%;
+        }
+        .options-container a {
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        #presets {
+            max-width: calc(100vw - 24px);
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+        #menu {
+            max-height: calc(100vh - 150px);
+        }
+        #menu .menuObjetos {
+            max-height: calc(100vh - 220px);
+            overflow-y: auto;
+        }
+        #verFunciones {
+            max-width: calc(100vw - 96px);
+            overflow-x: auto;
+            white-space: nowrap;
+            scrollbar-width: thin;
+        }
+        @media (max-width: 900px) {
+            header {
+                height: auto;
+                min-height: 52px;
+                padding: 8px 12px;
+            }
+            .title-container h1 {
+                font-size: 1.25rem;
+            }
+            .options-container {
+                gap: 6px;
+                font-size: 0.9rem;
+            }
+            #menu {
+                max-width: 45vw;
+            }
+            #verFunciones {
+                left: 80px;
+                right: 10px;
+                max-width: calc(100vw - 90px);
+            }
+        }
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 6px 10px;
+            }
+            .options-container {
+                width: 100%;
+                justify-content: flex-start;
+            }
+            #fileInput {
+                max-width: 170px;
+                font-size: 0.8rem;
+            }
+            #menu {
+                left: 8px;
+                max-width: 140px;
+                max-height: 52vh;
+            }
+            #menu .img {
+                max-width: 100%;
+                height: auto;
+            }
+            #verFunciones {
+                bottom: 8px;
+                left: 74px;
+                max-width: calc(100vw - 82px);
+            }
+        }
+    </style>
 </head>
 <body>
     <header>
@@ -18,13 +137,15 @@
             <a id="guardarProyecto">Guardar</a>
             <a id="cargarProyecto">Cargar</a>
             <input type="file" id="fileInput" accept=".icircuit">
+            <a id="comentario" title="Añadir cuadro de comentario con flecha">Comentario</a>
             <a id="presetsButton">Presets</a>
             <div id="presets">
                 <a id="presetCompuertas">Compuertas lógicas</a>
                 <a id="presetContador">Contador 4 bits</a>
                 <a id="presetSemaforo">Semaforo 4 bits</a>
                 <a id="presetALU">ALU 4 bits</a>
-                <a id="presetCPU4BitsSinRam">CPU 4 bits (sin ram)</a>
+                <a id="presetCPU4Anterior">CPU 4 bits (ANTERIOR)</a>
+                <a id="presetCPU4Better">CPU 4 bits (MEJORADA)</a>
             </div>
         </div>
     </header>
@@ -46,13 +167,13 @@
             <img src="assets/fuentes/fuente.svg" class="img pointer" id="fuente">
             <img src="assets/fuentes/boton.svg" class="img pointer" id="boton">
             <img src="assets/fuentes/cableNot.svg" class="img pointer" id="cableNot">
+            <img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 60'%3E%3Cline x1='35' y1='30' x2='85' y2='30' stroke='%23000' stroke-width='7' stroke-linecap='round'/%3E%3Ccircle cx='85' cy='30' r='8' fill='%235bdcf3'/%3E%3Ccircle cx='30' cy='30' r='20' fill='%231890ff' stroke='%230f172a' stroke-width='4'/%3E%3Cpath d='M30 18 V30 L39 35' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" class="img pointer" id="clock" alt="Clock" title="Clock (doble clic para ajustar Hz)">
         </section>
         <section id="menuObjetosLuces" class="hidden menuObjetos luces">
             <img src="assets/luces/lampara.svg" class="img pointer" id="lampara">
             <img src="assets/luces/lampara3Entradas.svg" class="img pointer" id="lampara3Colores">
         </section>
         <section id="menuObjetosFunciones" class="hidden menuObjetos funciones">
-            
         </section>
         <button id="volverPrincipal" class="hidden botonSuperior">Volver</button>
         <button id="verCargas" class="botonSuperior pointer">Ver Cargas</button>
